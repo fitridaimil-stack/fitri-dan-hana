@@ -1,0 +1,60 @@
+import time
+from datetime import datetime, timedelta
+
+def set_reminder(jam_target):
+    # Ambil jam & menit dari input
+    try:
+        target_time = datetime.strptime(jam_target, "%H:%M").time()
+    except ValueError:
+        print("Format waktu salah! Gunakan HH:MM, contoh: 14:30")
+        return
+    
+    now = datetime.now()
+    target_datetime = datetime.combine(now.date(), target_time)
+
+    # Jika target waktu sudah lewat, jadwalkan untuk hari berikutnya
+    if target_datetime < now:
+        target_datetime += timedelta(days=1)
+
+    # Hitung selisih waktu
+    selisih = (target_datetime - now).total_seconds()
+
+    print(f"⏳ Reminder disetel untuk pukul {jam_target}.")
+    print(f"Menunggu {int(selisih)} detik...\n")
+
+    # Tunggu sampai waktunya
+    time.sleep(selisih)
+
+    print("🔔 WAKTU SUDAH TIBA! 🔔")
+    print(f"Reminder: Sudah jam {jam_target}!")
+
+if __name__ == "__main__":
+    jam_input = input("Masukkan waktu (HH:MM): ")
+    set_reminder(jam_input)
+    
+    import datetime
+import time
+import winsound
+
+def set_reminder(target_time_str, message):
+    now = datetime.datetime.now()
+    target_time = datetime.datetime.strptime(target_time_str, "%H:%M:%S").replace(
+        year=now.year, month=now.month, day=now.day
+    )
+
+    if target_time < now:
+        target_time += datetime.timedelta(days=1)
+
+    print("Reminder diatur untuk:", target_time)
+
+    while datetime.datetime.now() < target_time:
+        time.sleep(1)
+
+    # bunyikan suara 3x
+    for _ in range(3):
+        winsound.Beep(1200, 400)
+        time.sleep(0.1)
+
+    print("⏰ Reminder:", message)
+
+set_reminder("15:30:00", "Acara lomba dimulai!")
